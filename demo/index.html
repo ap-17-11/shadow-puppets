@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo — Shadow Puppets</title>
+<style>
+  :root{--ink:#f2ece4;--mute:#9a93a3;--line:#26222e;--mono:ui-monospace,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a090d;color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+  header a{color:var(--mute);text-decoration:none}header a:hover{color:var(--ink)}
+  .how{max-width:1500px;margin:18px auto 0;padding:0 20px;color:var(--mute);font-size:14px}
+  .how b{color:var(--ink);font-weight:600}
+  .how kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;color:var(--ink)}
+  main{max-width:1500px;margin:14px auto 40px;padding:0 20px}
+  main canvas{width:100%!important;height:auto!important;display:block;border:1px solid var(--line);border-radius:4px}
+  .priv{max-width:1500px;margin:0 auto 40px;padding:0 20px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← Shadow Puppets</a>
+  <a href="https://github.com/ap-17-11/shadow-puppets">Source</a>
+</header>
+<p class="how"><b>How to use:</b> allow camera access, point the camera at a shadow on a light surface and drag <b>Threshold</b> until the shadow turns red in panel 2. Buttons or keys <kbd>1</kbd>–<kbd>9</kbd> switch textures, <kbd>C</kbd> switches camera.</p>
+<main id="stage"></main>
+<p class="priv">Your camera feed is processed in this tab and is not uploaded.</p>
+<script src="../vendor/p5.min.js"></script>
+<script src="sketch.js"></script>
+<script>
+/* Move p5's canvas into the page layout; the sketch itself is untouched. */
+(function(){
+  var iv = setInterval(function(){
+    var c = document.querySelector('canvas.p5Canvas, body > canvas');
+    if (c){ document.getElementById('stage').appendChild(c); clearInterval(iv); }
+  }, 50);
+})();
+</script>
+</body>
+</html>

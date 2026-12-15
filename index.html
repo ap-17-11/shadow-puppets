@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Puppets — light, mapped onto shadow</title>
+<meta name="description" content="A real-time p5.js installation: a webcam finds the outline of a physical shadow and warps animated procedural textures onto it, point for point.">
+<meta property="og:title" content="Shadow Puppets">
+<meta property="og:description" content="Physical shadows become canvases for animated light. Real-time, in the browser.">
+<meta property="og:image" content="https://ap-17-11.github.io/shadow-puppets/assets/img/making-of.jpg">
+<meta name="theme-color" content="#0a090d">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><i></i>SHADOW PUPPETS</a>
+  <ul>
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#textures">Textures</a></li>
+    <li><a href="#use">Use it</a></li>
+    <li><a href="demo/">Live demo →</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="label"><b>●</b> Shadow Puppets · p5.js · Webcam</div>
+      <h1>Shadow<br>becomes <em>light.</em></h1>
+      <p class="lede">A camera finds the outline of a physical shadow. Animated procedural textures are then warped onto that outline, point for point, so the shadow itself seems to glow.</p>
+      <div class="cta">
+        <a class="btn primary" href="demo/">Launch live demo</a>
+        <a class="btn ghost" href="https://github.com/ap-17-11/shadow-puppets">View source</a>
+      </div>
+    </div>
+    <div class="blobbox">
+      <canvas id="hero" width="900" height="900" aria-label="Animated illustration: a texture clipped to a shifting shadow-shaped outline" role="img"></canvas>
+      <div class="label cap">Illustration · simulated outline</div>
+    </div>
+  </div>
+</header>
+
+<section id="concept">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <div class="label">01 — Concept</div>
+        <h2>A shadow is the <em>absence</em> of light. We give it some back.</h2>
+      </div>
+      <div class="prose">
+        <p>Hold a shape in front of a lamp and its shadow lands on a wall. <strong>Shadow Puppets</strong> watches that wall through a webcam, works out where the shadow ends and the light begins, and fills that silhouette with slowly moving gradients.</p>
+        <p>The fill is not a flat colour and not a simple mask. The texture is <strong>mapped onto a triangle mesh</strong> that follows the contour of the shadow, so the pattern stretches, bends and breathes with it as the object moves.</p>
+        <p>Each of the ten textures fades from a dark rim to a bright core, which gives the shadow a sense of depth and heat from the inside.</p>
+      </div>
+    </div>
+    <div class="photos">
+      <figure><img src="assets/img/making-of.jpg" alt="A person holds white and blue 3D-printed shapes on skewers in front of a light, casting shadows onto a white backdrop" loading="lazy"><figcaption>Casting shadows</figcaption></figure>
+      <figure><img src="assets/img/shapes.jpg" alt="3D-printed cube, cylinder, pyramid and sphere on skewers" loading="lazy"><figcaption>3D-printed shapes</figcaption></figure>
+      <figure><img src="assets/img/shadow-closeup.jpg" alt="Close-up of hands holding a printed shape with its shadow on the wall" loading="lazy"><figcaption>Shape and shadow</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="label">02 — Pipeline</div>
+    <h2>From camera frame to <em>glowing silhouette</em></h2>
+    <p class="intro">Two pipelines run in parallel every frame and meet in a mesh warp.</p>
+    <div class="pipe">
+      <div class="lane shadow">
+        <h3>Shadow pipeline — find the outline</h3>
+        <ol class="steps">
+          <li><b>Webcam</b><span>Live frame, optional 1–3× zoom crop</span></li>
+          <li><b>Greyscale</b><span>Brightness per sampled pixel</span></li>
+          <li><b>Threshold</b><span>Dark pixels become the shadow mask</span></li>
+          <li><b>Flood fill</b><span>Cluster connected dark regions</span></li>
+          <li><b>Largest blob</b><span>Ignore noise and small specks</span></li>
+          <li><b>Ray cast</b><span>128 outline points from the centroid</span></li>
+          <li><b>Smooth</b><span>Moving average, then lerp over time</span></li>
+        </ol>
+      </div>
+      <div class="lane tex">
+        <h3>Texture pipeline — make the light</h3>
+        <ol class="steps">
+          <li><b>Procedural texture</b><span>Radial gradients, drifting centres, 1280×720</span></li>
+          <li><b>Source points</b><span>128 points around the texture’s boundary</span></li>
+          <li><b>Mesh</b><span>Centre point plus three rings, triangulated</span></li>
+        </ol>
+      </div>
+      <div class="merge">merge</div>
+      <div class="lane out">
+        <h3>Output — warp and composite</h3>
+        <ol class="steps">
+          <li><b>Affine warp</b><span>Each triangle: texture points → shadow points</span></li>
+          <li><b>Clip</b><span>Each triangle draws only inside its own shape</span></li>
+          <li><b>Composite</b><span>Warped light over the greyscale camera view</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="textures">
+  <div class="wrap">
+    <div class="label">03 — Textures</div>
+    <h2>Ten <em>moods</em> of light</h2>
+    <p class="intro">These tiles run the same drawing code as the demo, live in your browser. Switch between them in the demo with the buttons, or keys <kbd>1</kbd>–<kbd>9</kbd>.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <div class="label">04 — Use it</div>
+    <h2>Set up a shadow, <em>press play</em></h2>
+    <div class="controls">
+      <div class="ctrl"><h4>1 · Light a wall</h4><p>Use a bright white surface and one strong lamp. Hold a solid object between lamp and wall. The sharper the shadow, the cleaner the outline.</p></div>
+      <div class="ctrl"><h4>2 · Allow the camera</h4><p>Open the demo and accept the browser prompt. Press <kbd>C</kbd> to cycle cameras if you have more than one.</p></div>
+      <div class="ctrl"><h4>3 · Tune the threshold</h4><p>Drag the <b>Threshold</b> slider until the shadow turns solid red in the second panel. <b>Grid</b> trades detail for speed; <b>Camera Zoom</b> crops in.</p></div>
+    </div>
+    <div class="note"><b>Privacy.</b> The sketch runs inside your browser. It does not upload or store the camera feed, and the site adds no analytics or third-party scripts.</div>
+    <div class="cta"><a class="btn primary" href="demo/">Launch live demo</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="label">Built with <a href="https://p5js.org">p5.js</a> · No frameworks · One sketch</div>
+    <div class="label"><a href="https://github.com/ap-17-11/shadow-puppets">github.com/ap-17-11/shadow-puppets</a></div>
+  </div>
+</footer>
+
+<script src="js/textures.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* texture gallery */
+  var grid = document.getElementById('grid'), tiles = [];
+  var SRC = document.createElement('canvas'); SRC.width = 1280; SRC.height = 720;
+  var sctx = SRC.getContext('2d');
+  var SCALE = 0.25;
+  TEXTURE_NAMES.forEach(function(name, i){
+    var d = document.createElement('div'); d.className = 'tile';
+    var c = document.createElement('canvas'); c.width = 320; c.height = 180;
+    d.appendChild(c);
+    d.insertAdjacentHTML('beforeend', '<span>'+name+'</span><em>'+(i+1)+'</em>');
+    grid.appendChild(d);
+    tiles.push({ctx:c.getContext('2d'), el:d, vis:false, type:i});
+  });
+  function paint(tile, t){
+    var ctx = tile.ctx;
+    ctx.setTransform(SCALE,0,0,SCALE,0,0);
+    drawTexture(ctx, tile.type, t + tile.type * 3.1);
+    ctx.setTransform(1,0,0,1,0,0);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      tiles.forEach(function(t){ if (t.el === e.target) t.vis = e.isIntersecting; });
+    }); }, {rootMargin:'80px'});
+    tiles.forEach(function(t){ io.observe(t.el); });
+  } else tiles.forEach(function(t){ t.vis = true; });
+
+  /* hero: texture clipped to a wobbling 128-point outline */
+  var hero = document.getElementById('hero'), hctx = hero.getContext('2d');
+  var HN = 128, heroType = 7;
+  function heroFrame(t){
+    var W = hero.width, H = hero.height;
+    hctx.clearRect(0,0,W,H);
+    drawTexture(sctx, heroType, t);
+    var cx = W/2, cy = H/2, R = W*0.34;
+    hctx.save();
+    hctx.beginPath();
+    var pts = [];
+    for (var i=0;i<HN;i++){
+      var a = i/HN*Math.PI*2;
+      var r = R*(1 + 0.20*Math.sin(3*a + t*0.7) + 0.11*Math.sin(5*a - t*0.45) + 0.06*Math.sin(9*a + t*1.1));
+      pts.push([cx + Math.cos(a)*r*1.05, cy + Math.sin(a)*r*0.92]);
+    }
+    for (var j=0;j<HN;j++){
+      var p0 = pts[j], p1 = pts[(j+1)%HN];
+      if (j===0) hctx.moveTo((p0[0]+p1[0])/2, (p0[1]+p1[1])/2);
+      var pn = pts[(j+1)%HN], pm = pts[(j+2)%HN];
+      hctx.quadraticCurveTo(pn[0], pn[1], (pn[0]+pm[0])/2, (pn[1]+pm[1])/2);
+    }
+    hctx.closePath();
+    hctx.shadowColor = 'rgba(255,107,61,.55)'; hctx.shadowBlur = 80;
+    hctx.fillStyle = '#000'; hctx.fill();
+    hctx.shadowBlur = 0;
+    hctx.clip();
+    hctx.drawImage(SRC, 0,0,1280,720, 0,0,W,H);
+    hctx.restore();
+    hctx.fillStyle = 'rgba(242,236,228,.75)';
+    for (var k=0;k<HN;k+=4){ hctx.beginPath(); hctx.arc(pts[k][0],pts[k][1],3,0,6.283); hctx.fill(); }
+  }
+
+  var t0 = performance.now(), heroVis = true, frame = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ heroVis = e[0].isIntersecting; }).observe(hero);
+  function loop(now){
+    var t = (now - t0) / 1000; frame++;
+    if (heroVis) heroFrame(t);
+    /* paint visible tiles round-robin, max 3 per frame */
+    var n = 0, start = frame % tiles.length;
+    for (var i=0;i<tiles.length && n<3;i++){
+      var tile = tiles[(start+i)%tiles.length];
+      if (tile.vis){ paint(tile, t); n++; }
+    }
+    requestAnimationFrame(loop);
+  }
+  if (reduce){
+    tiles.forEach(function(t){ paint(t, 4); }); heroFrame(4);
+  } else requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
