@@ -28,8 +28,8 @@ python3 -m http.server 8000   # then open http://localhost:8000/demo/
 ```
 
 ## Layout
-- `index.html`: landing page (live texture gallery uses `js/textures.js`)
+- `index.html`: landing page (`js/wall.js` draws the interactive shadows, using `js/textures.js`)
 - `demo/`: the sketch (`sketch.js`) on its own page
 - `js/textures.js`: the ten textures, extracted from `demo/sketch.js`
 - `vendor/p5.min.js`: p5.js 1.9.0
-- `assets/`: styles, fonts (SIL OFL), photos
+- `assets/`: styles, Space Grotesk (SIL OFL), photos
