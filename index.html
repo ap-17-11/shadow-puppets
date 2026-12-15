@@ -14,19 +14,32 @@
 </head>
 <body>
 
+<div class="switch" role="group" aria-label="Switch view">
+  <button type="button" data-view="site" aria-pressed="true">Website</button>
+  <button type="button" data-view="demo" aria-pressed="false">Demo</button>
+</div>
+
+<section class="demo" id="demoview" aria-label="Live demo" hidden>
+  <div class="demo-head">
+    <h2>Shadow puppets</h2>
+    <p>Point the camera at a shadow on a pale surface, then drag Threshold until it turns red in panel 2. Keys 1 to 9 change the light and C switches camera. Your camera feed stays on this computer.</p>
+  </div>
+  <div class="demo-stage" id="demostage"></div>
+</section>
+
+<div id="site">
 <header class="wall">
   <canvas id="lamp" role="img" aria-label="Cube, sphere, pyramid and cylinder on sticks, casting shadows filled with moving colour"></canvas>
   <nav>
     <a href="#about">About</a>
     <a href="#how">How it works</a>
     <a href="#try">Try it</a>
-    <a class="keep" href="demo/">Live demo</a>
   </nav>
   <div class="title">
     <h1>Shadow<br>puppets</h1>
     <p>Hold a shape up to a lamp. A webcam traces its shadow and fills it with moving light.</p>
     <div class="actions">
-      <a class="btn" href="demo/">Open the live demo</a>
+      <button type="button" class="btn" data-view="demo">Start the demo</button>
       <a href="https://github.com/ap-17-11/shadow-puppets">Read the code</a>
     </div>
   </div>
@@ -114,10 +127,10 @@
   <h2>Try it with your own shadow</h2>
   <ol>
     <li><b>Light a wall</b>Use a pale surface and one strong lamp. A sharper shadow gives a cleaner outline.</li>
-    <li><b>Allow the camera</b>Open the demo and accept the browser prompt. Press C to switch cameras.</li>
+    <li><b>Allow the camera</b>Start the demo and accept the browser prompt. Press C to switch cameras.</li>
     <li><b>Set the threshold</b>Drag the slider until your shadow turns solid red in the second panel.</li>
   </ol>
-  <a class="btn" href="demo/">Open the live demo</a>
+  <button type="button" class="btn" data-view="demo">Start the demo</button>
   <p class="small">The sketch runs in your browser. Your camera feed is not uploaded or stored.</p>
 </section>
 </main>
@@ -126,8 +139,10 @@
   <span>Shadow puppets, built with p5.js</span>
   <a href="https://github.com/ap-17-11/shadow-puppets">Code on GitHub</a>
 </footer>
+</div>
 
 <script src="js/textures.js"></script>
 <script src="js/wall.js"></script>
+<script src="js/view.js"></script>
 </body>
 </html>

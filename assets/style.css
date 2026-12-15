@@ -16,7 +16,7 @@ img,canvas{display:block;max-width:100%}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:.95}
 h2{font-size:clamp(40px,6vw,88px);text-wrap:balance}
 
-nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:flex-end;gap:clamp(16px,3vw,40px);padding:24px var(--pad);font-weight:500;font-size:16px}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:flex-start;gap:clamp(16px,3vw,40px);padding:28px var(--pad);font-weight:500;font-size:16px}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline}
 
@@ -28,7 +28,7 @@ nav a:hover{text-decoration:underline}
 h1{font-size:clamp(68px,11.5vw,184px);line-height:.86;letter-spacing:-.055em;width:max-content}
 .title p{margin-top:44px;max-width:26ch;text-wrap:balance;font-size:clamp(19px,1.7vw,25px);line-height:1.35}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:30px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:16px 26px}
+.btn{display:inline-block;border:0;font:inherit;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:16px 26px}
 .btn:hover{background:var(--blue);color:var(--ink)}
 .bench{position:relative;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;padding:0 var(--pad) 26px;font-size:15px}
 .swatches{display:flex;flex-wrap:wrap;gap:8px}
@@ -88,7 +88,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .wall{min-height:900px}
   .title p{margin-top:28px}
   .about,.try ol{grid-template-columns:1fr}
-  nav a:not(.keep){display:none}
+  nav{display:none}
   .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swatches button{transition:none}}
+
+/* website / demo switch */
+.switch{position:fixed;z-index:30;top:18px;right:var(--pad);display:flex;gap:4px;padding:4px;background:#fff;border-radius:999px;box-shadow:0 2px 14px rgba(0,0,0,.22)}
+.switch button{border:0;border-radius:999px;background:none;color:#000;font:500 15px/1 "Space Grotesk",system-ui,sans-serif;padding:11px 20px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#000;color:#fff}
+
+.demo{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:16px;padding:20px var(--pad) 24px;background:#000;color:#fff}
+.demo[hidden]{display:none}
+.demo-head{padding-right:220px}
+.demo-head h2{font-size:clamp(28px,3vw,44px)}
+.demo-head p{margin-top:8px;max-width:80ch;font-size:15px;color:#bdbdbd}
+.demo-stage{flex:1;min-height:0}
+.demo-stage iframe{display:block;width:100%;height:100%;border:0}
+body.demo-open{overflow:hidden}
+@media (max-width:800px){.demo{padding-top:76px;overflow:auto}.demo-head{padding-right:0}.demo-stage{min-height:240px}}

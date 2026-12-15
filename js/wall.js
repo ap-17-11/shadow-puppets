@@ -142,5 +142,5 @@
   addEventListener('resize', size);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(wall);
   size();
-  if (!still) requestAnimationFrame(function loop(now) { if (seen) frame(now); requestAnimationFrame(loop); });
+  if (!still) requestAnimationFrame(function loop(now) { if (seen && !document.body.classList.contains('demo-open')) frame(now); requestAnimationFrame(loop); });
 })();

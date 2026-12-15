@@ -3,26 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live demo, Shadow puppets</title>
+<title>Shadow puppets</title>
+<script>/* This page only runs inside the website. Opened on its own, it goes to the demo view. */
+if (window.top === window.self) location.replace('../#demo');</script>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-  body{background:#000;color:#fff;font-size:16px}
-  header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px var(--pad) 0}
-  header h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;line-height:1}
-  .use{padding:14px var(--pad) 0;color:#bdbdbd;max-width:none}
-  main{max-width:1600px;margin:18px auto 0;padding:0 var(--pad)}
-  main canvas{width:100%!important;height:auto!important}
-  .priv{padding:16px var(--pad) 40px;color:#8d8d8d;font-size:14px}
+  html,body{height:100%}
+  body{background:#000;overflow:hidden}
+  main{height:100%;display:flex;justify-content:center;align-items:flex-start}
+  main canvas{width:auto!important;height:auto!important;max-width:100%;max-height:100%}
+  body>canvas{visibility:hidden}
 </style>
 </head>
 <body>
-<header>
-  <h1>Shadow puppets</h1>
-  <a href="../">About the project</a>
-</header>
-<p class="use">Point the camera at a shadow on a pale surface, then drag Threshold until it turns red in panel 2. Use the buttons or keys 1 to 9 to change the light, and C to switch camera.</p>
 <main id="stage"></main>
-<p class="priv">Your camera feed is processed in this tab and is not uploaded.</p>
 <script src="../vendor/p5.min.js"></script>
 <script src="sketch.js"></script>
 <script>
@@ -32,7 +26,7 @@
   window.setup = function(){ run.apply(this, arguments); textFont('Space Grotesk'); drawingContext.letterSpacing = '-0.35px'; };
   if (document.fonts) document.fonts.load('10px "Space Grotesk"');
   var iv = setInterval(function(){
-    var c = document.querySelector('canvas.p5Canvas, body > canvas');
+    var c = document.querySelector('body > canvas');
     if (c){ document.getElementById('stage').appendChild(c); clearInterval(iv); }
   }, 50);
 })();

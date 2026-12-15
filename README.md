@@ -3,7 +3,7 @@
 Real-time p5.js piece: a webcam finds the outline of a physical shadow, and animated procedural textures are warped onto it with a triangle-mesh affine warp.
 
 **Live site:** https://ap-17-11.github.io/shadow-puppets/
-**Live demo:** https://ap-17-11.github.io/shadow-puppets/demo/
+The live demo is on the same page: use the Website / Demo switch.
 
 ## How it works
 1. Webcam frame → threshold on brightness → grid-sampled dark mask
@@ -24,12 +24,12 @@ Real-time p5.js piece: a webcam finds the outline of a physical shadow, and anim
 The camera needs `localhost` or HTTPS.
 
 ```
-python3 -m http.server 8000   # then open http://localhost:8000/demo/
+python3 -m http.server 8000   # then open http://localhost:8000/
 ```
 
 ## Layout
 - `index.html`: landing page (`js/wall.js` draws the interactive shadows, using `js/textures.js`)
-- `demo/`: the sketch (`sketch.js`) on its own page
+- `demo/`: the sketch (`sketch.js`), shown inside the page by `js/view.js`
 - `js/textures.js`: the ten textures, extracted from `demo/sketch.js`
 - `vendor/p5.min.js`: p5.js 1.9.0
 - `assets/`: styles, Space Grotesk (SIL OFL), photos
